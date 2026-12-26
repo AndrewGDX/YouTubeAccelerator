@@ -1,6 +1,30 @@
 const ytPluginStart = function () {
     console.log("YouTube Accelerator loaded");
 
+    // YouTube exposes these submenu icons without language-independent item IDs.
+    const menuIcons = {
+        quality: 'M9 3C8.11 2.99',
+        subtitles: 'M21.20 3.01L21 3H3'
+    };
+
+    function toggleSettingsMenu(iconPrefix) {
+        const button = document.querySelector('.ytp-settings-button');
+        if (!button) return;
+
+        if (button.getAttribute('aria-expanded') === 'true') {
+            const item = button.closest('.html5-video-player')?.querySelector(
+                `.ytp-settings-menu .ytp-menuitem[aria-haspopup="true"] .ytp-menuitem-icon path[d^="${iconPrefix}"]`
+            )?.closest('.ytp-menuitem');
+            if (item) {
+                item.click();
+                return;
+            }
+        }
+
+        // Open settings, or close them when already in a submenu.
+        button.click();
+    }
+
     const ytp = {
         settings: {
             maxSpeed: 8,
@@ -103,29 +127,9 @@ const ytPluginStart = function () {
                     sessionStorage.setItem("ytAcceleratorValue", Math.max(vids[0].playbackRate - 0.25, 0.25));
                 }
             } else if (!ev.shiftKey && !ev.metaKey && !ev.ctrlKey && ytp.settings.qualityKeyCode.match(new RegExp("(?:^|,)" + ev.which + "(?:,|$)"))) {
-                const settingsButton = document.getElementsByClassName('ytp-settings-button');
-                if (settingsButton != null && settingsButton.length > 0) {
-                    settingsButton[0].click();
-                    const items = document.getElementsByClassName('ytp-menuitem');
-                    for (var i = 0; i < items.length; i++) {
-                        if (items[i].innerText.includes("Quality")) {
-                            items[i].click();
-                            break;
-                        }
-                    }
-                }
+                toggleSettingsMenu(menuIcons.quality);
             } else if (!ev.shiftKey && !ev.metaKey && !ev.ctrlKey && ytp.settings.subtitlesKeyCode.match(new RegExp("(?:^|,)" + ev.which + "(?:,|$)"))) {
-                const settingsButton = document.getElementsByClassName('ytp-settings-button');
-                if (settingsButton != null && settingsButton.length > 0) {
-                    settingsButton[0].click();
-                    const items = document.getElementsByClassName('ytp-menuitem');
-                    for (var i = 0; i < items.length; i++) {
-                        if (items[i].innerText.includes("Subtitles")) {
-                            items[i].click();
-                            break;
-                        }
-                    }
-                }
+                toggleSettingsMenu(menuIcons.subtitles);
             }
 
             return;
@@ -244,6 +248,23 @@ const ytPluginStart = function () {
 const waitForYtPageComplete = function () {
     if (document.readyState === "interactive" || document.readyState === "complete") {
         ytPluginStart();
+
+        // disabple pinch-to-zoom player scroll
+        (() => {
+          'use strict';
+
+          window.addEventListener('wheel', (e) => {
+            if (e.ctrlKey) {
+              e.stopImmediatePropagation();
+            }
+          }, { capture: true, passive: false });
+
+          ['gesturestart', 'gesturechange', 'gestureend'].forEach((type) => {
+            window.addEventListener(type, (e) => {
+              e.stopImmediatePropagation();
+            }, { capture: true, passive: false });
+          });
+        })();
     } else {
         setTimeout(waitForYtPageComplete, 200);
     }

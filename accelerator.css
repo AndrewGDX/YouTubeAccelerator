@@ -30,11 +30,6 @@
     padding: 0px;
 }
 
-/* Return old masthead color */
-#background.ytd-masthead {
-    background: #0f0f0f !important;
-}
-
 /* Fix annoying click listener */
 .ytp-chapter-container {
     flex: none !important;
@@ -43,9 +38,39 @@
 /* Fix to hide scrollbars in fullscreen mode */
 body > ytd-app::-webkit-scrollbar {
     display: none;
-    scrollbar-color: auto;
 }
 
-body > ytd-app {
-    scrollbar-color: auto;
+/* Fullscreen scroll Fix */
+ytd-app[fullscreen] {
+  overflow: auto !important;
+}
+ytd-app[scrolling] {
+  position: absolute !important !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: calc((var(--ytd-app-fullerscreen-scrollbar-width) + 1px)*-1) !important;
+  bottom: 0 !important;
+  overflow-x: auto !important;
+}
+ytd-watch-flexy[fullscreen] #single-column-container.ytd-watch-flexy,
+ytd-watch-flexy[fullscreen] #columns.ytd-watch-flexy {
+  display: flex !important;
+}
+
+/* Video endscreen fix */
+
+.ytp-fullscreen-grid-active.html5-video-player.ended-mode .ytp-modern-videowall-still:nth-child(n+4){
+    display: block;
+}
+
+.ytp-fullscreen-grid-active.html5-video-player.ended-mode .ytp-modern-videowall-still:nth-child(n+11), .ytp-fullscreen-grid-expand-button{
+    display: none;
+}
+
+.ytp-fullscreen-grid-active.ytp-grid-scrollable .ytp-fullscreen-grid{
+    top: 10%;
+}
+
+.ytp-fullscreen-grid-stills-container{
+    grid-template-columns: repeat(5,1fr);
 }
