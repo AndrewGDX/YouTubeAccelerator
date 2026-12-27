@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8">
     <link rel="stylesheet" href="settings.css">
   </head>
   <body>
@@ -36,7 +37,23 @@
       <label class="infoLabel">(Use 'S' button to open subtitle settings)</label>
       <label class="infoLabel">(Use 'Q' button to open qiality settings)</label>
     </div>
+    <form id="pair">
+      <strong>Analyze with ChatGPT</strong>
+      <p>Allow this ID in FastGPT → Extension access.</p>
+      <input id="sender" aria-label="YouTube Accelerator ID" readonly>
+      <p><label for="receiver">FastGPT extension ID</label></p>
+      <input id="receiver" pattern="[a-p]{32}" title="32 lowercase letters from a to p" spellcheck="false" autocomplete="off">
+      <div class="prompt-heading">
+        <label for="analysisPrompt">Analysis prompt</label>
+        <button type="button" id="resetPrompt">Restore default</button>
+      </div>
+      <textarea id="analysisPrompt" rows="7" aria-describedby="promptHint"></textarea>
+      <small id="promptHint">Video details, captions and comments follow automatically. Leave blank to use the default prompt.</small>
+      <p>Each analysis click sends this content to a new Temporary Chat. A muted background tab may open and affect watch history.</p>
+      <button>Save</button> <output id="saved"></output>
+    </form>
    </div>
+   <script src="analysis.js"></script>
    <script src="settings.js"></script>
   </body>
 </html>

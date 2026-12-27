@@ -1,5 +1,5 @@
 body {
-    width: 250px;
+    width: 380px;
 }
 #settings-wrapper {
     padding: 5px;
@@ -23,3 +23,11 @@ select {
     display: block;
     text-align: center;
 }
+
+#pair { border-top: 1px solid #ccc; margin-top: 14px; padding-top: 12px; }
+#pair p { margin: 8px 0 4px; }
+#pair input { width: 100%; box-sizing: border-box; font: 13px monospace; padding: 5px; }
+#pair button { margin-top: 8px; }
+.prompt-heading { display: flex; align-items: baseline; justify-content: space-between; margin: 6px 0; }
+#analysisPrompt { width: 100%; box-sizing: border-box; resize: vertical; padding: 6px; font: 13px/1.4 system-ui; }
+#promptHint { display: block; color: #555; font-size: 12px; line-height: 1.4; }

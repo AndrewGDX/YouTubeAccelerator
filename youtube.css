@@ -1,0 +1,49 @@
+button.yta-analyze {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: var(--yt-spec-text-primary, inherit);
+  cursor: pointer;
+  background: var(--yt-spec-badge-chip-background, #8882);
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  margin-left: 8px;
+  padding: 0;
+  border-radius: 50%;
+}
+button.yta-analyze.yta-menu {
+  border-radius: 0;
+  background: transparent;
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 40px;
+  margin: 0;
+  gap: 12px;
+  padding: 0 16px;
+  white-space: nowrap;
+  font: 400 14px Roboto, Arial, sans-serif;
+}
+button.yta-analyze:hover { background: var(--yt-spec-10-percent-layer, #8883); }
+.yta-status {
+  position: fixed;
+  inset: auto 16px 24px auto;
+  z-index: 2147483647;
+  max-width: min(420px, 80vw);
+  background: #212121;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 22px #0003;
+  font: 14px/1.5 Roboto, Arial, sans-serif;
+}
+.yta-status button {
+  display: inline-block;
+  background: transparent;
+  color: #87c7ff;
+  cursor: pointer;
+  border: none;
+  padding: 10px 16px 0 0;
+  font: 500 14px Roboto, Arial, sans-serif;
+}
